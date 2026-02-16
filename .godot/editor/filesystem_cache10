@@ -1,0 +1,16 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1771245016
+icon.svg::CompressedTexture2D::1145856638362406942::1770446108::1770446119::1::::<><><>0<>0<>44d0b8e3d97f354e24e6edd620bda45e<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://scenes/::1770453113
+dota_camera.tscn::PackedScene::-1::1770446651::0::1::::<><><>0<>0<><>::res://scripts/dota_camera.gd
+enemy.tscn::PackedScene::-1::1770447306::0::1::::<><><>0<>0<><>::res://scripts/enemy.gd
+hero.tscn::PackedScene::5000736934032::1770447110::0::1::::<><><>0<>0<><>::uid://hycfm4qdt6fd::::res://scripts/hero.gd
+hud.tscn::PackedScene::8276483180910915579::1770453331::0::1::::<><><>0<>0<><>::uid://bnmi8n6vfti38::::res://scripts/hud.gd<>res://scenes/inventory_ui.tscn
+inventory_ui.tscn::PackedScene::-1::1770451638::0::1::::<><><>0<>0<><>::res://scripts/inventory_ui.gd
+main.tscn::PackedScene::3558767564149097441::1770447309::0::1::::<><><>0<>0<><>::res://scenes/dota_camera.tscn<>uid://c2hero001::::res://scenes/hero.tscn<>res://scenes/enemy.tscn<>res://scenes/hud.tscn
+::res://scripts/::1770451714
+dota_camera.gd::GDScript::3596715934370986690::1770456225::0::1::::<>Node3D<><>0<>0<><>::
+enemy.gd::GDScript::8903684248336689790::1770447308::0::1::::<>CharacterBody3D<><>0<>0<><>::
+hero.gd::GDScript::540998010330007089::1770453317::0::1::::<>CharacterBody3D<><>0<>0<><>::
+hud.gd::GDScript::3324193582831304001::1770453306::0::1::::<>CanvasLayer<><>0<>0<><>::
+inventory_ui.gd::GDScript::7807359330916103085::1770453258::0::1::::<>PopupPanel<><>0<>0<><>::

@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://cnohain8hv6o3"]
+
+[ext_resource type="PackedScene" uid="uid://bn7b8y8y5hgl7" path="res://scenes/items/item_base.tscn" id="1_x8tp5"]
+[ext_resource type="Script" uid="uid://b6bm46vm1egr2" path="res://scripts/items/consumable_item.gd" id="2_dqf0v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1b2h"]
+albedo_color = Color(0.9400065, 0, 0.03911278, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ycsoo"]
+material = SubResource("StandardMaterial3D_c1b2h")
+
+[node name="health_potion" instance=ExtResource("1_x8tp5")]
+script = ExtResource("2_dqf0v")
+heal_amount = 50
+mana_restore = 0
+effect_duration = 0.0
+
+[node name="MeshInstance3D" parent="." index="0"]
+mesh = SubResource("CapsuleMesh_ycsoo")

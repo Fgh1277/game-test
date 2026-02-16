@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bf7vcq6w31xex"]
+
+[ext_resource type="PackedScene" uid="uid://dgk11jbg2j1q6" path="res://scenes/characters/base_character.tscn" id="1_ttauy"]
+[ext_resource type="Script" uid="uid://dex5dp42skair" path="res://scripts/characters/monster.gd" id="2_rvwux"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ttauy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rvwux"]
+
+[node name="Monster" instance=ExtResource("1_ttauy")]
+script = ExtResource("2_rvwux")
+attack_damage = 10
+attack_cooldown = 2.0
+detection_range = 40.0
+attack_range = 2.0
+chase_range = 15.0
+exp_reward = 1000
+gold_reward = 10
+
+[node name="DetectionArea" type="Area3D" parent="." index="3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" index="0"]
+shape = SubResource("SphereShape3D_ttauy")
+
+[node name="AttackArea" type="Area3D" parent="." index="4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" index="0"]
+shape = SubResource("SphereShape3D_rvwux")

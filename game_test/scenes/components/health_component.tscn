@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwgt0q0m53cid"]
+
+[ext_resource type="Script" uid="uid://drj7o272f208s" path="res://scripts/components/health_component.gd" id="1_2wcl1"]
+
+[node name="HealthComponent" type="Node3D"]
+script = ExtResource("1_2wcl1")
+
+[node name="RegenTimer" type="Timer" parent="."]

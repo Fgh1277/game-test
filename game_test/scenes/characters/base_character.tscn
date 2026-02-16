@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://dgk11jbg2j1q6"]
+
+[ext_resource type="Script" uid="uid://eb60ivrhxuje" path="res://scripts/characters/base_character.gd" id="1_qjn6u"]
+[ext_resource type="PackedScene" uid="uid://dwgt0q0m53cid" path="res://scenes/components/health_component.tscn" id="2_svwev"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qjn6u"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qjn6u"]
+
+[node name="BaseCharacter" type="CharacterBody3D"]
+script = ExtResource("1_qjn6u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_qjn6u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_qjn6u")
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_svwev")]

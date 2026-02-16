@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://dota_camera_scene"]
+
+[ext_resource type="Script" path="res://scripts/dota_camera.gd" id="1_dota_camera"]
+
+[node name="DotaCamera" type="Node3D"]
+script = ExtResource("1_dota_camera")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.574, 0.819, 0, -0.819, 0.574, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 27.5)
+current = true

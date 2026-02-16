@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://ddk06e0mcng4k"]
+
+[ext_resource type="PackedScene" uid="uid://dgk11jbg2j1q6" path="res://scenes/characters/base_character.tscn" id="1_mlk3q"]
+[ext_resource type="Script" uid="uid://cqyfrd3dff0ny" path="res://scripts/characters/hero.gd" id="2_lqtee"]
+[ext_resource type="Script" uid="uid://dwicfi0fjlmsn" path="res://scripts/InventorySystem.gd" id="3_52fy0"]
+[ext_resource type="Script" uid="uid://pyichtikpe04" path="res://scripts/EquipmentSystem.gd" id="4_1063x"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mlk3q"]
+
+[node name="hero" instance=ExtResource("1_mlk3q")]
+script = ExtResource("2_lqtee")
+move_speed = 10.0
+attack_damage = 20
+attack_range = 3.0
+attack_cooldown = 0.3
+rotation_speed = 30.0
+base_defense = null
+max_level = null
+base_exp_required = null
+exp_growth_rate = null
+health_per_level = null
+damage_per_level = null
+mana_per_level = null
+defense_per_level = null
+
+[node name="HealthComponent" parent="." index="2"]
+max_health = 200
+
+[node name="AttackArea" type="Area3D" parent="." index="3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" index="0"]
+shape = SubResource("SphereShape3D_mlk3q")
+
+[node name="InventorySystem" type="Node" parent="." index="4"]
+script = ExtResource("3_52fy0")
+
+[node name="EquipmentSystem" type="Node" parent="." index="5"]
+script = ExtResource("4_1063x")

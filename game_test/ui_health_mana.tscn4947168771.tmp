@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3 uid="uid://ca1i40nwe24gx"]
+
+[ext_resource type="Script" uid="uid://y26y76rkuerc" path="res://canvas_layer.gd" id="1_a7t3o"]
+[ext_resource type="PackedScene" uid="uid://bv8hxrc1k8fso" path="res://hero.tscn" id="2_hyru2"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_a7t3o")
+hero_portrait_scene = ExtResource("2_hyru2")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 532.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 0
+offset_right = 281.0
+offset_bottom = 40.0
+
+[node name="PortraitContainer" type="PanelContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control/HBoxContainer/PortraitContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="PortraitViewport" type="SubViewport" parent="Control/HBoxContainer/PortraitContainer/SubViewportContainer"]
+size = Vector2i(128, 128)
+
+[node name="Camera3D" type="Camera3D" parent="Control/HBoxContainer/PortraitContainer/SubViewportContainer/PortraitViewport"]
+
+[node name="HeroModelInstance" type="Node3D" parent="Control/HBoxContainer/PortraitContainer/SubViewportContainer/PortraitViewport"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+
+[node name="LevelBadge" type="Panel" parent="Control/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer/LevelBadge"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HPBar" type="TextureProgressBar" parent="Control/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer/HPBar"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ManaBar" type="TextureProgressBar" parent="Control/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+
+[node name="ManaLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer/ManaBar"]
+layout_mode = 0
+offset_right = 37.0
+offset_bottom = 23.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control"]

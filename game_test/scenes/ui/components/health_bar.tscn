@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7wvj3ldsjrj6"]
+
+[ext_resource type="Script" uid="uid://b14220i8sc83k" path="res://scripts/ui/components/health_bar.gd" id="1_m3ghf"]
+
+[node name="HealthBar" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -952.0
+offset_bottom = -628.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18039216, 0.8, 0.44313726, 1)
+script = ExtResource("1_m3ghf")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="HealthText" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "100/100
+"

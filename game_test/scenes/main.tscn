@@ -1,0 +1,392 @@
+[gd_scene load_steps=14 format=3 uid="uid://dvtxx5q0pesm4"]
+
+[ext_resource type="Script" uid="uid://bfxfi8naaxmaf" path="res://scripts/components/ground.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cddpkoiymut4m" path="res://scripts/main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ddk06e0mcng4k" path="res://scenes/characters/hero.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://dhdwbtm7273b8" path="res://scripts/camera/dota_camera.gd" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bf7vcq6w31xex" path="res://scenes/characters/monster.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cgs8kgus75ff3" path="res://scenes/ui/hero_ui.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://d0aqisa1x1o74" path="res://scenes/ui/bottom_panel.tscn" id="8_choun"]
+[ext_resource type="PackedScene" uid="uid://b5rexgqrgv31u" path="res://scenes/ui/inventory_ui.tscn" id="8_eb6dy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
+material = SubResource("StandardMaterial3D_0xm2m")
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jyhfs"]
+size = Vector3(100, 0.1, 100)
+
+[sub_resource type="GDScript" id="GDScript_tipki"]
+script/source = "class_name InventorySystem
+extends Node
+
+# Сигналы
+signal inventory_updated()
+signal item_added(item_data: Dictionary, slot: int)
+signal item_removed(slot: int)
+signal item_used(slot: int)
+
+# Настройки инвентаря
+@export var max_slots: int = 20
+@export var starting_items: Array[PackedScene] = []
+
+# Данные инвентаря
+var items: Array = []  # Массив слотов: null или Dictionary
+var gold: int = 0
+
+func _ready():
+	# Инициализируем инвентарь
+	items.resize(max_slots)
+	items.fill(null)
+	
+	# Добавляем стартовые предметы
+	for item_scene in starting_items:
+		var item_instance = item_scene.instantiate()
+		if item_instance is ItemBase:
+			add_item(item_instance)
+		item_instance.queue_free()
+	
+	print(\"🎒 Инвентарь инициализирован, слотов:\", max_slots)
+
+func add_item(item: ItemBase) -> bool:
+	var item_data = item.get_item_data()
+	
+	# Проверяем можно ли стакать
+	if item_data.get(\"stackable\", false):
+		# Ищем такой же предмет в инвентаре
+		for i in range(items.size()):
+			if items[i] and items[i][\"name\"] == item_data[\"name\"]:
+				if items[i][\"count\"] < items[i].get(\"max_stack\", 99):
+					items[i][\"count\"] += 1
+					inventory_updated.emit()
+					item_added.emit(item_data, i)
+					return true
+	
+	# Ищем пустой слот
+	for i in range(items.size()):
+		if items[i] == null:
+			# Добавляем предмет
+			var new_item = item_data.duplicate()
+			new_item[\"count\"] = 1
+			new_item[\"instance\"] = item
+			items[i] = new_item
+			
+			inventory_updated.emit()
+			item_added.emit(new_item, i)
+			return true
+	
+	print(\"⚠️ Инвентарь полон!\")
+	return false
+
+func remove_item(slot: int, amount: int = 1) -> bool:
+	if slot < 0 or slot >= items.size():
+		return false
+	if items[slot] == null:
+		return false
+	
+	var item = items[slot]
+	
+	if item[\"stackable\"]:
+		item[\"count\"] -= amount
+		if item[\"count\"] <= 0:
+			items[slot] = null
+	else:
+		items[slot] = null
+	
+	inventory_updated.emit()
+	item_removed.emit(slot)
+	return true
+
+func use_item(slot: int, user: Node3D) -> bool:
+	if slot < 0 or slot >= items.size():
+		return false
+	if items[slot] == null:
+		return false
+	
+	var item_data = items[slot]
+	var item_instance = item_data.get(\"instance\")
+	
+	if item_instance and item_instance.has_method(\"use_item\"):
+		var used = item_instance.use_item(user)
+		if used:
+			remove_item(slot, 1)
+			item_used.emit(slot)
+			return true
+	
+	return false
+
+func move_item(from_slot: int, to_slot: int) -> bool:
+	if from_slot < 0 or from_slot >= items.size():
+		return false
+	if to_slot < 0 or to_slot >= items.size():
+		return false
+	if items[from_slot] == null:
+		return false
+	
+	# Если целевой слот пустой - просто перемещаем
+	if items[to_slot] == null:
+		items[to_slot] = items[from_slot]
+		items[from_slot] = null
+		inventory_updated.emit()
+		return true
+	
+	# Если предметы одинаковые и стакаются
+	var from_item = items[from_slot]
+	var to_item = items[to_slot]
+	
+	if from_item[\"name\"] == to_item[\"name\"] and \\
+	   from_item.get(\"stackable\", false) and \\
+	   to_item.get(\"stackable\", false):
+		
+		var max_stack = from_item.get(\"max_stack\", 99)
+		var total = from_item[\"count\"] + to_item[\"count\"]
+		
+		if total <= max_stack:
+			to_item[\"count\"] = total
+			items[from_slot] = null
+		else:
+			to_item[\"count\"] = max_stack
+			from_item[\"count\"] = total - max_stack
+		
+		inventory_updated.emit()
+		return true
+	
+	# Если предметы разные - меняем местами
+	var temp = items[from_slot]
+	items[from_slot] = items[to_slot]
+	items[to_slot] = temp
+	
+	inventory_updated.emit()
+	return true
+
+func get_item(slot: int) -> Dictionary:
+	if slot >= 0 and slot < items.size():
+		return items[slot] if items[slot] else {}
+	return {}
+
+func get_item_count(item_name: String) -> int:
+	var count = 0
+	for item in items:
+		if item and item[\"name\"] == item_name:
+			count += item[\"count\"]
+	return count
+
+func add_gold(amount: int):
+	gold += amount
+	print(\"💰 Золото:\", gold)
+
+func remove_gold(amount: int) -> bool:
+	if gold >= amount:
+		gold -= amount
+		print(\"💰 Потрачено золота:\", amount, \", осталось:\", gold)
+		return true
+	return false
+
+func get_inventory_data() -> Dictionary:
+	return {
+		\"items\": items,
+		\"gold\": gold,
+		\"max_slots\": max_slots,
+		\"used_slots\": get_used_slots()
+	}
+
+func get_used_slots() -> int:
+	var count = 0
+	for item in items:
+		if item:
+			count += 1
+	return count
+"
+
+[sub_resource type="GDScript" id="GDScript_85g3d"]
+script/source = "class_name EquipmentSystem
+extends Node
+
+# Сигналы
+signal equipment_updated()
+signal item_equipped(item_data: Dictionary, slot: int)
+signal item_unequipped(slot: int)
+
+# Слоты экипировки
+enum EquipmentSlot {
+	WEAPON,
+	HELMET,
+	CHEST,
+	GLOVES,
+	BOOTS,
+	RING_1,
+	RING_2,
+	AMULET
+}
+
+# Экипированные предметы
+var equipped_items: Dictionary = {}
+
+func _ready():
+	# Инициализируем пустые слоты
+	for slot in EquipmentSlot.values():
+		equipped_items[slot] = null
+	
+	print(\"🛡️ Система экипировки инициализирована\")
+
+func equip_item(item: EquipmentItem) -> bool:
+	var equipment_type = item.equipment_type
+	var slot = _get_slot_for_type(equipment_type)
+	
+	# Проверяем, что слот найден
+	if slot == -1:
+		print(\"⚠️ Неизвестный тип экипировки:\", equipment_type)
+		return false
+	
+	# Если слот уже занят - сначала снимаем
+	if equipped_items[slot] != null:
+		unequip_item(slot)
+	
+	# Экипируем предмет
+	equipped_items[slot] = item.get_item_data()
+	equipment_updated.emit()
+	item_equipped.emit(item.get_item_data(), slot)
+	
+	print(\"✅ Экипирован предмет:\", item.item_name, \" в слот:\", EquipmentSlot.keys()[slot])
+	return true
+
+func unequip_item(slot: EquipmentSlot) -> bool:
+	if equipped_items[slot] == null:
+		return false
+	
+	var item_data = equipped_items[slot]
+	equipped_items[slot] = null
+	
+	equipment_updated.emit()
+	item_unequipped.emit(slot)
+	
+	print(\"❌ Снят предмет из слота:\", EquipmentSlot.keys()[slot])
+	return true
+
+func _get_slot_for_type(equipment_type: int) -> int:
+	match equipment_type:
+		EquipmentItem.EquipmentType.WEAPON:
+			return EquipmentSlot.WEAPON
+		EquipmentItem.EquipmentType.ARMOR:
+			return EquipmentSlot.CHEST
+		EquipmentItem.EquipmentType.HELMET:
+			return EquipmentSlot.HELMET
+		EquipmentItem.EquipmentType.GLOVES:
+			return EquipmentSlot.GLOVES
+		EquipmentItem.EquipmentType.BOOTS:
+			return EquipmentSlot.BOOTS
+		EquipmentItem.EquipmentType.RING:
+			# Используем первый свободный слот для кольца
+			if equipped_items[EquipmentSlot.RING_1] == null:
+				return EquipmentSlot.RING_1
+			elif equipped_items[EquipmentSlot.RING_2] == null:
+				return EquipmentSlot.RING_2
+			else:
+				return EquipmentSlot.RING_1  # Заменяем первое кольцо
+		EquipmentItem.EquipmentType.AMULET:
+			return EquipmentSlot.AMULET
+		_:
+			return -1  # Используем -1 для \"не найдено\" вместо null
+
+func get_total_stats() -> Dictionary:
+	var stats = {
+		\"attack\": 0,
+		\"defense\": 0,
+		\"health\": 0,
+		\"mana\": 0
+	}
+	
+	for item_data in equipped_items.values():
+		if item_data:
+			stats[\"attack\"] += item_data.get(\"attack_bonus\", 0)
+			stats[\"defense\"] += item_data.get(\"defense_bonus\", 0)
+			stats[\"health\"] += item_data.get(\"health_bonus\", 0)
+			stats[\"mana\"] += item_data.get(\"mana_bonus\", 0)
+	
+	return stats
+
+func get_equipped_item(slot: EquipmentSlot) -> Dictionary:
+	return equipped_items[slot] if equipped_items[slot] != null else {}
+
+func is_equipped(item_name: String) -> bool:
+	for item_data in equipped_items.values():
+		if item_data and item_data[\"name\"] == item_name:
+			return true
+	return false
+
+func get_equipment_data() -> Dictionary:
+	return equipped_items.duplicate()
+
+# Утилиты для работы со слотами
+func get_slot_name(slot: EquipmentSlot) -> String:
+	return EquipmentSlot.keys()[slot] if slot in EquipmentSlot.values() else \"UNKNOWN\"
+
+func get_all_slots() -> Array:
+	return EquipmentSlot.values()
+
+func get_empty_slots() -> Array:
+	var empty_slots = []
+	for slot in EquipmentSlot.values():
+		if equipped_items[slot] == null:
+			empty_slots.append(slot)
+	return empty_slots
+"
+
+[node name="main" type="Node3D"]
+script = ExtResource("1_lquwl")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+script = ExtResource("1_0xm2m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02718234, -0.029475212, 0)
+mesh = SubResource("PlaneMesh_h2yge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_jyhfs")
+
+[node name="hero" parent="." instance=ExtResource("3_jyhfs")]
+transform = Transform3D(0.99996006, 0.0089359665, 0, -0.0089350715, 0.99985987, -0.014154147, -0.00012648098, 0.014153582, 0.9998998, 0, 0, 9.555895)
+base_defense = 0
+max_level = 20
+base_exp_required = 100
+exp_growth_rate = 1.5
+health_per_level = 20
+damage_per_level = 5
+mana_per_level = 10
+defense_per_level = 1
+
+[node name="InventorySystem" type="Node" parent="hero"]
+script = SubResource("GDScript_tipki")
+metadata/_custom_type_script = "uid://e1brck8d7rs6"
+
+[node name="EquipmentSystem" type="Node" parent="hero"]
+script = SubResource("GDScript_85g3d")
+metadata/_custom_type_script = "uid://btpw44jroo0ek"
+
+[node name="MonstearSpawner" type="Node3D" parent="."]
+
+[node name="Timer" type="Timer" parent="MonstearSpawner"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 6.181724e-08, -6.181724e-08, 0, 0.70710677, 0.70710677, 8.742278e-08, 0.70710677, -0.70710677, 0, 10, 0)
+script = ExtResource("4_tbgi4")
+target_node = NodePath("../hero")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HeroUI" parent="CanvasLayer" instance=ExtResource("5_tbgi4")]
+
+[node name="BottomPanel" parent="CanvasLayer" instance=ExtResource("8_choun")]
+
+[node name="Monster" parent="." instance=ExtResource("4_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0500002, -7.8571606)
+
+[node name="InventoryUi" parent="." instance=ExtResource("8_eb6dy")]

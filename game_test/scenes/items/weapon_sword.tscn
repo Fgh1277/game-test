@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgee3kq6ignde"]
+
+[ext_resource type="PackedScene" uid="uid://bn7b8y8y5hgl7" path="res://scenes/items/item_base.tscn" id="1_pe8q8"]
+[ext_resource type="Script" uid="uid://cv3vdu1jyf6k5" path="res://scripts/items/equipment_item.gd" id="2_vwqt4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_26lon"]
+size = Vector2(0.2, 0.5)
+
+[node name="weapon_sword" instance=ExtResource("1_pe8q8")]
+script = ExtResource("2_vwqt4")
+equipment_type = 0
+attack_bonus = 5
+defense_bonus = 0
+health_bonus = 0
+mana_bonus = 0
+required_level = 1
+
+[node name="MeshInstance3D" parent="." index="0"]
+mesh = SubResource("QuadMesh_26lon")

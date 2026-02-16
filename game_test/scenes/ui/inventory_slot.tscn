@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://xo1cg4fmyvdi"]
+
+[ext_resource type="Script" uid="uid://cqy736raw02qf" path="res://scripts/ui/inventory_slot.gd" id="1_kscix"]
+
+[node name="Control" type="Button"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kscix")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ItemIcon" type="TextureRect" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+horizontal_alignment = 2
+vertical_alignment = 2

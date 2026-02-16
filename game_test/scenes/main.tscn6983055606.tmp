@@ -1,0 +1,84 @@
+[gd_scene load_steps=14 format=3 uid="uid://dvtxx5q0pesm4"]
+
+[ext_resource type="Script" uid="uid://bfxfi8naaxmaf" path="res://scripts/components/ground.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cddpkoiymut4m" path="res://scripts/main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ddk06e0mcng4k" path="res://scenes/characters/hero.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://e1brck8d7rs6" path="res://scripts/systems/inventory_system.gd" id="4_choun"]
+[ext_resource type="Script" uid="uid://dhdwbtm7273b8" path="res://scripts/camera/dota_camera.gd" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bf7vcq6w31xex" path="res://scenes/characters/monster.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cgs8kgus75ff3" path="res://scenes/ui/hero_ui.tscn" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://btpw44jroo0ek" path="res://scripts/systems/equipment_system.gd" id="5_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://d0aqisa1x1o74" path="res://scenes/ui/bottom_panel.tscn" id="8_choun"]
+[ext_resource type="PackedScene" uid="uid://b5rexgqrgv31u" path="res://scenes/ui/inventory_ui.tscn" id="8_eb6dy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
+material = SubResource("StandardMaterial3D_0xm2m")
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jyhfs"]
+size = Vector3(100, 0.1, 100)
+
+[node name="main" type="Node3D"]
+script = ExtResource("1_lquwl")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+script = ExtResource("1_0xm2m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02718234, -0.029475212, 0)
+mesh = SubResource("PlaneMesh_h2yge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_jyhfs")
+
+[node name="hero" parent="." instance=ExtResource("3_jyhfs")]
+transform = Transform3D(0.99996006, 0.0089359665, 0, -0.0089350715, 0.99985987, -0.014154147, -0.00012648098, 0.014153582, 0.9998998, 0, 0, 9.555895)
+base_defense = 0
+max_level = 20
+base_exp_required = 100
+exp_growth_rate = 1.5
+health_per_level = 20
+damage_per_level = 5
+mana_per_level = 10
+defense_per_level = 1
+
+[node name="InventorySystem" type="Node" parent="hero"]
+script = ExtResource("4_choun")
+metadata/_custom_type_script = "uid://e1brck8d7rs6"
+
+[node name="EquipmentSystem" type="Node" parent="hero"]
+script = ExtResource("5_ya4ey")
+metadata/_custom_type_script = "uid://btpw44jroo0ek"
+
+[node name="MonstearSpawner" type="Node3D" parent="."]
+
+[node name="Timer" type="Timer" parent="MonstearSpawner"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 6.181724e-08, -6.181724e-08, 0, 0.70710677, 0.70710677, 8.742278e-08, 0.70710677, -0.70710677, 0, 10, 0)
+script = ExtResource("4_tbgi4")
+target_node = NodePath("../hero")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HeroUI" parent="CanvasLayer" instance=ExtResource("5_tbgi4")]
+
+[node name="BottomPanel" parent="CanvasLayer" instance=ExtResource("8_choun")]
+
+[node name="Monster" parent="." instance=ExtResource("4_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0500002, -7.8571606)
+drop_chance = 0.5
+gold_min = 1
+gold_max = 10
+possible_drops = Array[PackedScene]([])
+exp_reward = 25
+gold_reward = 10
+
+[node name="InventoryUi" parent="." instance=ExtResource("8_eb6dy")]

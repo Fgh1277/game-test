@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dc7l56bq6jlk3"]
+
+[ext_resource type="Texture2D" uid="uid://dk8dt4g4hgxrj" path="res://ai-generated-portrait-of-beatiful-businessman-png.png" id="1_h0tyl"]
+[ext_resource type="Script" uid="uid://fiheapjkxmcs" path="res://scripts/ui/components/portrait.gd" id="2_7soi7"]
+
+[node name="Portrait" type="TextureRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1072.0
+offset_bottom = -568.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_h0tyl")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_7soi7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

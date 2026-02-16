@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bv8hxrc1k8fso"]
+
+[ext_resource type="Script" uid="uid://bpvxq8t74mukm" path="res://hero.gd" id="1_p1r5x"]
+[ext_resource type="Script" uid="uid://drj7o272f208s" path="res://health_component.gd" id="2_u1ipw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lquwl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+
+[node name="Hero" type="CharacterBody3D"]
+script = ExtResource("1_p1r5x")
+move_speed = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_lquwl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_u1ipw")
+max_health = 150

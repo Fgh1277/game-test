@@ -1,0 +1,44 @@
+[gd_scene load_steps=10 format=3 uid="uid://dvtxx5q0pesm4"]
+
+[ext_resource type="Script" uid="uid://bfxfi8naaxmaf" path="res://ground.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dhdwbtm7273b8" path="res://dota_camera.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cddpkoiymut4m" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bv8hxrc1k8fso" path="res://hero.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dscnq3d1wlkw4" path="res://monster.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ca1i40nwe24gx" path="res://ui_health_mana.tscn" id="6_7mycd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
+material = SubResource("StandardMaterial3D_0xm2m")
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
+size = Vector3(20, 0.2, 20)
+
+[node name="main" type="Node3D"]
+script = ExtResource("1_lquwl")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+script = ExtResource("1_0xm2m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_h2yge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="Hero" parent="." instance=ExtResource("2_1bvp3")]
+
+[node name="DotaCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 10, 10)
+fov = 73.9
+script = ExtResource("1_ig7tw")
+target_node = NodePath("../Hero")
+
+[node name="Monsters" type="Node3D" parent="."]
+
+[node name="Monster" parent="Monsters" instance=ExtResource("4_lquwl")]
+
+[node name="CanvasLayer" parent="." instance=ExtResource("6_7mycd")]

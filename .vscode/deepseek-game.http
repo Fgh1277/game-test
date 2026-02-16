@@ -1,0 +1,66 @@
+### 🎮 DEEPSEEK ДЛЯ ПРОЕКТА GAME-TEST
+### Сервер: http://127.0.0.1:5321
+
+### 1. ПРОВЕРКА ПОДКЛЮЧЕНИЯ
+GET http://127.0.0.1:5321/api/health
+
+###
+
+### 2. ПОСМОТРЕТЬ СТРУКТУРУ ПРОЕКТА
+GET http://127.0.0.1:5321/api/project/info
+
+###
+
+### 3. ПРОЧИТАТЬ ГЛАВНЫЙ ФАЙЛ ПРОЕКТА
+### (замените main.py на ваш главный файл)
+GET http://127.0.0.1:5321/api/file/read?path=main.py
+
+###
+
+### 4. ПРОЧИТАТЬ README ИЛИ КОНФИГ
+GET http://127.0.0.1:5321/api/file/read?path=README.md
+
+###
+
+### 5. ПРОАНАЛИЗИРОВАТЬ ВАШ КОД
+POST http://127.0.0.1:5321/api/analyze/code
+Content-Type: application/json
+
+{
+  "code": "{{% readFile('main.py') %}}",
+  "question": "Что делает этот проект? Как его можно улучшить?",
+  "file_path": "main.py"
+}
+
+###
+
+### 6. СПРОСИТЬ О ПРОЕКТЕ
+POST http://127.0.0.1:5321/api/chat
+Content-Type: application/json
+
+{
+  "message": "У меня игровой проект на Python. Какие библиотеки для игр ты рекомендуешь?",
+  "context_type": "project"
+}
+
+###
+
+### 7. ПОМОЩЬ С ОШИБКАМИ
+POST http://127.0.0.1:5321/api/chat
+Content-Type: application/json
+
+{
+  "message": "В моём игровом проекте возникают ошибки с графикой. Что делать?",
+  "context_type": "project"
+}
+
+###
+
+### 8. ОПТИМИЗАЦИЯ ПРОИЗВОДИТЕЛЬНОСТИ
+POST http://127.0.0.1:5321/api/chat
+Content-Type: application/json
+
+{
+  "message": "Как оптимизировать производительность игрового цикла?",
+  "context_type": "project"
+}

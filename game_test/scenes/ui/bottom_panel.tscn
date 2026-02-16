@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0aqisa1x1o74"]
+
+[ext_resource type="Script" uid="uid://ddg2148p5n0sh" path="res://scripts/ui/bottom_panel.gd" id="1_ea6f5"]
+[ext_resource type="PackedScene" uid="uid://xo1cg4fmyvdi" path="res://scenes/ui/inventory_slot.tscn" id="2_p1kwx"]
+
+[node name="BottomPanel" type="CanvasLayer"]
+layer = 2
+offset = Vector2(0, -20)
+transform = Transform2D(1, 0, 0, 1, 0, -20)
+script = ExtResource("1_ea6f5")
+slot_scene = ExtResource("2_p1kwx")
+
+[node name="BottomContainer" type="PanelContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -61.0
+offset_right = 304.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(0, -20)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BottomContainer"]
+layout_mode = 2
+
+[node name="LeftPanel" type="VBoxContainer" parent="BottomContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="InventorySlots" type="VBoxContainer" parent="BottomContainer/HBoxContainer/LeftPanel"]
+layout_mode = 2
+
+[node name="GridContainer 3x3" type="HBoxContainer" parent="BottomContainer/HBoxContainer/LeftPanel/InventorySlots"]
+layout_mode = 2
+
+[node name="StatPointsPanel" type="HBoxContainer" parent="BottomContainer/HBoxContainer/LeftPanel"]
+layout_mode = 2
+
+[node name="StatPointsLabel" type="Label" parent="BottomContainer/HBoxContainer/LeftPanel/StatPointsPanel"]
+layout_mode = 2
+text = "⚡0"
+
+[node name="StatButtons" type="HBoxContainer" parent="BottomContainer/HBoxContainer/LeftPanel/StatPointsPanel"]
+layout_mode = 2
+
+[node name="CenterPanel" type="VBoxContainer" parent="BottomContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="SkillsContainer" type="VBoxContainer" parent="BottomContainer/HBoxContainer/CenterPanel"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BottomContainer/HBoxContainer/CenterPanel/SkillsContainer"]
+layout_mode = 2
+
+[node name="SkillPointsPanel" type="HBoxContainer" parent="BottomContainer/HBoxContainer/CenterPanel"]
+layout_mode = 2
+
+[node name="SkillPointsLabel" type="Label" parent="BottomContainer/HBoxContainer/CenterPanel/SkillPointsPanel"]
+layout_mode = 2
+text = "✨0"
+
+[node name="SkillButtons" type="HBoxContainer" parent="BottomContainer/HBoxContainer/CenterPanel/SkillPointsPanel"]
+layout_mode = 2
+
+[node name="RightPanel" type="VBoxContainer" parent="BottomContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="InventoryButtonPanel" type="HBoxContainer" parent="BottomContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+
+[node name="InventoryButton" type="Button" parent="BottomContainer/HBoxContainer/RightPanel/InventoryButtonPanel"]
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+text = "👜 ИНВЕНТАРЬ"
+
+[node name="Label" type="Label" parent="BottomContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+text = "🛡️ ЭКИПИРОВКА"
+
+[node name="GoldPanel" type="HBoxContainer" parent="BottomContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+
+[node name="GoldLabel" type="Label" parent="BottomContainer/HBoxContainer/RightPanel/GoldPanel"]
+layout_mode = 2
+text = "💰 Золото: 0"

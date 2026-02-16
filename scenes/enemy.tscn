@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://enemy_scene"]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.4
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_enemy"]
+albedo_color = Color(0.7, 0.2, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp_bg"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp_fill"]
+albedo_color = Color(0.9, 0.25, 0.2, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_enemy"]
+radius = 0.4
+height = 1.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp"]
+size = Vector3(1, 0.1, 0.02)
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_enemy")
+mesh = SubResource("CapsuleMesh_enemy")
+
+[node name="HpBar" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="HpBarBg" type="MeshInstance3D" parent="HpBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_hp_bg")
+mesh = SubResource("BoxMesh_hp")
+
+[node name="HpBarFill" type="MeshInstance3D" parent="HpBar"]
+mesh = SubResource("BoxMesh_hp")
+surface_material_override/0 = SubResource("StandardMaterial3D_hp_fill")

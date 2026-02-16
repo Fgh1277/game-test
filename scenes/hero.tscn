@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c2hero001"]
+
+[ext_resource type="Script" uid="uid://hycfm4qdt6fd" path="res://scripts/hero.gd" id="1_hero"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3uyx6"]
+albedo_color = Color(0.39215687, 0.42745098, 0.80784315, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_3uyx6")
+height = 1.8
+
+[node name="Hero" type="CharacterBody3D" groups=["hero"]]
+collision_mask = 3
+script = ExtResource("1_hero")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1927913296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=375650243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
